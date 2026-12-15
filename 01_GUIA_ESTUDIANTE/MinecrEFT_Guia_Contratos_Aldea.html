@@ -641,12 +641,12 @@ git add .
 git commit -m "M0: proyecto base y autores"</code></pre></div>
                 <p class="muted">Usen el mismo correo de su cuenta de GitHub: así el commit aparece con su nombre. En pareja, cambien <code>user.name</code> y <code>user.email</code> cuando le toque hacer el commit al otro.</p></li>
             </ol>
-                        <details class="ref hint"><summary><span class="ic">💡</span><span>Pistas paso a paso · Misión 0<small>Ábrelas si te pierdes. Al lado de cada <code>____</code> hay un comentario <code>// ←</code> que te dice qué escribir ahí.</small></span><span class="arr">▶</span></summary><div class="rb">
-<h4>Pista 1 · Orden recomendado</h4>
+                        <details class="ref hint"><summary><span class="ic">💡</span><span>Pistas paso a paso · Misión 0<small>Ábrelas si te pierdes. Cada pista indica el paso, el archivo y el método. Al lado de cada <code>____</code>, el comentario <code>// ←</code> te dice qué tipo de dato va ahí y dónde buscarlo.</small></span><span class="arr">▶</span></summary><div class="rb">
+<h4>Pista 1 · Pasos 2 a 5 · antes de abrir IntelliJ</h4>
 <ol><li>Primero MySQL (verde en XAMPP o "Iniciar todo" en Laragon).</li><li>Después el script SQL.</li><li>Recién entonces abre IntelliJ y ejecuta.</li></ol>
-<h4>Pista 2 · Si no ves el botón ▶ "Aldea Contratos (javafx:run)"</h4>
+<h4>Pista 2 · Paso 5 · si no ves el botón ▶ "Aldea Contratos (javafx:run)"</h4>
 <p>Abre el panel <b>Maven</b> (a la derecha) → <b>Plugins</b> → <b>javafx</b> → doble clic en <b>javafx:run</b>. Es lo mismo que el botón.</p>
-<h4>Pista 3 · Git sin terminal</h4>
+<h4>Pista 3 · Paso 7 · Git sin terminal</h4>
 <p>En IntelliJ: <b>VCS → Enable Version Control Integration → Git</b>. Para hacer commit usa la ventana <b>Commit</b> (<kbd>Ctrl</kbd>+<kbd>K</kbd> o <kbd>Cmd</kbd>+<kbd>K</kbd>): marca los archivos, escribe el mensaje y pulsa <b>Commit</b>.</p>
 <h4>Errores típicos de esta misión</h4><div class="tbl"><table><tr><th>Si ves…</th><th>Haz esto</th></tr><tr><td><code>MySQL se detiene solo en XAMPP</code></td><td>Otro MySQL usa el puerto 3306 (por ejemplo Laragon). Cierra el otro y vuelve a pulsar Start.</td></tr><tr><td><code>#1050 Table 'contratos' already exists</code></td><td>Ya lo ejecutaste antes. No pasa nada: la tabla existe.</td></tr><tr><td><code>Project JDK is not defined</code></td><td>File → Project Structure → SDK → elige el JDK 21.</td></tr><tr><td><code>'git' no se reconoce como un comando</code></td><td>Usa Git desde IntelliJ (Pista 3), o avísale al profe.</td></tr></table></div></div></details>
             <div class="checks"><div class="ch-h"><span>Objetivos</span><span class="cnt"></span></div>
@@ -702,8 +702,8 @@ git commit -m "M0: proyecto base y autores"</code></pre></div>
     &lt;/dependency&gt;
 &lt;/dependencies&gt;
 </code></pre></div></div></details>
-                        <details class="ref hint"><summary><span class="ic">💡</span><span>Pistas paso a paso · Misión 1<small>Ábrelas si te pierdes. Al lado de cada <code>____</code> hay un comentario <code>// ←</code> que te dice qué escribir ahí.</small></span><span class="arr">▶</span></summary><div class="rb">
-<h4>Pista 1 · Dónde va exactamente en el pom.xml</h4>
+                        <details class="ref hint"><summary><span class="ic">💡</span><span>Pistas paso a paso · Misión 1<small>Ábrelas si te pierdes. Cada pista indica el paso, el archivo y el método. Al lado de cada <code>____</code>, el comentario <code>// ←</code> te dice qué tipo de dato va ahí y dónde buscarlo.</small></span><span class="arr">▶</span></summary><div class="rb">
+<h4>Pista 1 · Paso 1 · <code>pom.xml</code> → dentro de <code>&lt;dependencies&gt;</code></h4>
 <p>La dependencia nueva queda <b>después</b> de la de <code>javafx-fxml</code> y <b>antes</b> de <code>&lt;/dependencies&gt;</code>:</p>
 <div class="code"><div class="chd">AldeaContratos_Base/pom.xml (fragmento)<span class="lang">XML</span><button class="mcbtn sm copy" type="button">Copiar</button></div><pre><code data-lang="xml">        &lt;dependency&gt;
             &lt;groupId&gt;org.openjfx&lt;/groupId&gt;
@@ -715,7 +715,7 @@ git commit -m "M0: proyecto base y autores"</code></pre></div>
             ...aquí pegas el conector...
         &lt;/dependency&gt;
     &lt;/dependencies&gt;</code></pre></div>
-<h4>Pista 2 · module-info.java</h4>
+<h4>Pista 2 · Paso 3 · <code>module-info.java</code> → junto a las líneas <code>requires</code></h4>
 <p>La línea va junto a las otras líneas <code>requires</code>, antes de los <code>opens</code>. Termina en punto y coma.</p>
 <h4>Errores típicos de esta misión</h4><div class="tbl"><table><tr><th>Si ves…</th><th>Haz esto</th></tr><tr><td><code>Module mysql.connector.j not found</code></td><td>Primero recarga Maven (ícono ⟳). Si aún falla, revisa el pom.xml.</td></tr><tr><td><code>No suitable driver found</code></td><td>Falta una de las dos cosas: el pom o el requires. Recarga Maven y ejecuta otra vez.</td></tr><tr><td><code>Communications link failure</code></td><td>MySQL está apagado: vuelve a la Misión 0, paso 2.</td></tr></table></div></div></details>
             <div class="checks"><div class="ch-h"><span>Objetivos</span><span class="cnt"></span></div>
@@ -850,29 +850,29 @@ public class PruebaModelo {
     }
 }
 </code></pre></div></div></details>
-                        <details class="ref hint"><summary><span class="ic">💡</span><span>Pistas paso a paso · Misión 2<small>Ábrelas si te pierdes. Al lado de cada <code>____</code> hay un comentario <code>// ←</code> que te dice qué escribir ahí.</small></span><span class="arr">▶</span></summary><div class="rb">
-<h4>Pista 1 · Validación de rango (misma forma que los ejemplos de arriba)</h4>
-<div class="code"><div class="chd">src/main/java/cl/duoc/aldea/model/Contrato.java · esqueleto<span class="lang">Java</span><button class="mcbtn sm copy" type="button">Copiar</button></div><pre><code data-lang="java">if (________ &lt; UNIDADES_MIN || ________ &gt; UNIDADES_MAX) {   // ← en los dos ____ escribe: unidades
+                        <details class="ref hint"><summary><span class="ic">💡</span><span>Pistas paso a paso · Misión 2<small>Ábrelas si te pierdes. Cada pista indica el paso, el archivo y el método. Al lado de cada <code>____</code>, el comentario <code>// ←</code> te dice qué tipo de dato va ahí y dónde buscarlo.</small></span><span class="arr">▶</span></summary><div class="rb">
+<h4>Pista 1 · Paso A.1 · <code>Contrato.java</code> → constructor, debajo de las 3 validaciones de ejemplo</h4>
+<div class="code"><div class="chd">src/main/java/cl/duoc/aldea/model/Contrato.java · esqueleto<span class="lang">Java</span><button class="mcbtn sm copy" type="button">Copiar</button></div><pre><code data-lang="java">if (________ &lt; UNIDADES_MIN || ________ &gt; UNIDADES_MAX) {   // ← el parámetro del constructor que trae la cantidad (búscalo en la firma del constructor)
     throw new IllegalArgumentException("Las unidades deben estar entre 1 y 2304.");
 }
 // La segunda es IGUAL: cambia unidades → recompensaBase, UNIDADES_MIN → BASE_MIN,
 // UNIDADES_MAX → BASE_MAX y el mensaje → "La recompensa base debe estar entre 1 y 64."</code></pre></div>
-<h4>Pista 2 · marcarCompletado()</h4>
+<h4>Pista 2 · Paso A.2 · <code>Contrato.java</code> → método <code>marcarCompletado()</code></h4>
 <div class="code"><div class="chd">src/main/java/cl/duoc/aldea/model/Contrato.java · esqueleto<span class="lang">Java</span><button class="mcbtn sm copy" type="button">Copiar</button></div><pre><code data-lang="java">public void marcarCompletado() {
-    if (__________) {          // ← escribe: completado   (significa "si ya está completado")
-        throw new IllegalStateException("El contrato " + ______ + " ya está completado.");   // ← escribe: codigo
+    if (__________) {          // ← el atributo boolean que dice si el contrato ya terminó (está declarado arriba en la clase)
+        throw new IllegalStateException("El contrato " + ______ + " ya está completado.");   // ← el atributo que guarda el código del contrato
     }
-    __________ = true;         // ← escribe: completado
+    __________ = true;         // ← el mismo atributo boolean del if de arriba
 }</code></pre></div>
-<h4>Pista 3 · Constructor sobrecargado (en cada clase hija)</h4>
+<h4>Pista 3 · Paso B.1 · <code>ContratoRecoleccion.java</code> y <code>ContratoConstruccion.java</code> → donde dice “Constructor sobrecargado”</h4>
 <div class="code"><div class="chd">src/main/java/cl/duoc/aldea/model/ContratoRecoleccion.java · esqueleto<span class="lang">Java</span><button class="mcbtn sm copy" type="button">Copiar</button></div><pre><code data-lang="java">public ContratoRecoleccion(String codigo, String descripcion, int unidades, int recompensaBase) {
-    super(______, ______, ______, ______);   // ← escribe: codigo, descripcion, unidades, recompensaBase
+    super(______, ______, ______, ______);   // ← los 4 parámetros que recibe este constructor, en el mismo orden
 }
 // En ContratoConstruccion.java pega lo MISMO, pero cambia ContratoRecoleccion por ContratoConstruccion.</code></pre></div>
-<h4>Pista 4 · Regla de Construcción</h4>
-<div class="code"><div class="chd">src/main/java/cl/duoc/aldea/model/ContratoConstruccion.java · esqueleto<span class="lang">Java</span><button class="mcbtn sm copy" type="button">Copiar</button></div><pre><code data-lang="java">int recompensa = getRecompensaBase() + (getUnidades() / ___) * ___;   // ← primero 100, después 3
-if (getUnidades() &gt;= ____) {        // ← escribe: 1000
-    recompensa = recompensa + ___;     // ← escribe: 10
+<h4>Pista 4 · Paso B.2 · <code>ContratoConstruccion.java</code> → método <code>calcularRecompensa()</code></h4>
+<div class="code"><div class="chd">src/main/java/cl/duoc/aldea/model/ContratoConstruccion.java · esqueleto<span class="lang">Java</span><button class="mcbtn sm copy" type="button">Copiar</button></div><pre><code data-lang="java">int recompensa = getRecompensaBase() + (getUnidades() / ___) * ___;   // ← según la regla: ¿cada cuántos bloques? y ¿cuántas esmeraldas por tramo? (también hay constantes en la clase)
+if (getUnidades() &gt;= ____) {        // ← desde cuántos bloques se considera "gran obra" (ver la regla)
+    recompensa = recompensa + ___;     // ← el bono extra de gran obra (ver la regla)
 }
 return recompensa;</code></pre></div>
 <p class="muted">Comprueba a mano: 450 unidades → 450 / 100 = 4 → 4 × 3 = 12 → 15 + 12 = <b>27</b>.</p>
@@ -1022,36 +1022,35 @@ VALUES ('TST-001', 'Prueba de cofre', 'RECOLECCION', 64, 1);
 -- La app debe mostrar TST-001 con 2 esmeraldas. Después, bórrenla:
 DELETE FROM aldea_eft.contratos WHERE codigo = 'TST-001';</code></pre></div></div></details>
             <div class="callout"><div class="i">🌿</div><div><b>Extra opcional (Git con ramas):</b> antes de empezar esta misión, ejecuten <code>git checkout -b mision-dao</code>. Al terminarla, <code>git checkout main</code> y luego <code>git merge mision-dao</code>. La pauta oficial del EFT lo valora.</div></div>
-                        <details class="ref hint"><summary><span class="ic">💡</span><span>Pistas paso a paso · Misión 3<small>Ábrelas si te pierdes. Al lado de cada <code>____</code> hay un comentario <code>// ←</code> que te dice qué escribir ahí.</small></span><span class="arr">▶</span></summary><div class="rb">
-<h4>Pista 1 · crearDesdeFila(rs): primero lee, después decide</h4>
+                        <details class="ref hint"><summary><span class="ic">💡</span><span>Pistas paso a paso · Misión 3<small>Ábrelas si te pierdes. Cada pista indica el paso, el archivo y el método. Al lado de cada <code>____</code>, el comentario <code>// ←</code> te dice qué tipo de dato va ahí y dónde buscarlo.</small></span><span class="arr">▶</span></summary><div class="rb">
+<h4>Pista 1 · Paso 1 · <code>ContratoMySQLDAO.java</code> → método <code>crearDesdeFila()</code> (al final del archivo)</h4>
 <div class="code"><div class="chd">src/main/java/cl/duoc/aldea/dao/ContratoMySQLDAO.java · esqueleto<span class="lang">Java</span><button class="mcbtn sm copy" type="button">Copiar</button></div><pre><code data-lang="java">int id = rs.getInt("id");
 String codigo = rs.getString("codigo");
-String descripcion = rs.getString("__________");   // ← "descripcion"
-String tipo = rs.getString("____");                 // ← "tipo"
-int unidades = rs.getInt("________");               // ← "unidades"
-int base = rs.getInt("_______________");            // ← "recompensa_base"  (con guion bajo)
-boolean completado = rs.getBoolean("__________");  // ← "completado"
+String descripcion = rs.getString("__________");   // ← nombre exacto de la columna (ver la tabla de columnas de esta misión)
+String tipo = rs.getString("____");                 // ← nombre exacto de la columna que dice si es RECOLECCION o CONSTRUCCION
+int unidades = rs.getInt("________");               // ← nombre exacto de la columna de la cantidad
+int base = rs.getInt("_______________");            // ← nombre de la columna de la recompensa base (ojo: en SQL lleva guion bajo)
+boolean completado = rs.getBoolean("__________");  // ← nombre de la columna boolean
 
 if (ContratoRecoleccion.TIPO.equals(tipo)) {
     return new ContratoRecoleccion(id, codigo, descripcion, unidades, base, completado);
 }
-if (________________________________) {   // ← ContratoConstruccion.TIPO.equals(tipo)
+if (________________________________) {   // ← la misma comparación de arriba, pero con la constante TIPO de la otra clase hija
     return new ________________(____________________________________);
-    // ← igual que la línea de Recolección, pero con ContratoConstruccion:
-    //   new ContratoConstruccion(id, codigo, descripcion, unidades, base, completado)
+    // ← crea la OTRA clase hija, pasando los mismos 6 valores que en la línea de Recolección
 }
 throw new PersistenciaException("Tipo desconocido: " + tipo);</code></pre></div>
 <p class="muted">Recuerda agregar los <code>import</code> de <code>ContratoRecoleccion</code> y <code>ContratoConstruccion</code> (IntelliJ los sugiere con <kbd>Alt</kbd>+<kbd>Enter</kbd>).</p>
-<h4>Pista 2 · guardar(): copia la forma de listar()</h4>
+<h4>Pista 2 · Paso 2 · <code>ContratoMySQLDAO.java</code> → método <code>guardar()</code> (copia la forma de <code>listar()</code>)</h4>
 <div class="code"><div class="chd">src/main/java/cl/duoc/aldea/dao/ContratoMySQLDAO.java · esqueleto<span class="lang">Java</span><button class="mcbtn sm copy" type="button">Copiar</button></div><pre><code data-lang="java">String sql = "INSERT INTO contratos (codigo, descripcion, tipo, unidades, recompensa_base, completado) VALUES (?, ?, ?, ?, ?, ?)";
 try (Connection cn = ConexionBD.obtenerConexion();
      PreparedStatement ps = cn.prepareStatement(sql)) {
     ps.setString(1, contrato.getCodigo());
-    ps.setString(2, ______________________);   // ← contrato.getDescripcion()
-    ps.setString(3, ______________________);   // ← contrato.getTipo()
-    ps.setInt(4, ______________________);      // ← contrato.getUnidades()
-    ps.setInt(5, ______________________);      // ← contrato.getRecompensaBase()
-    ps.setBoolean(6, ______________________);  // ← contrato.isCompletado()
+    ps.setString(2, ______________________);   // ← el getter del contrato que corresponde a la columna 2 (descripcion)
+    ps.setString(3, ______________________);   // ← el getter que corresponde a la columna 3 (tipo)
+    ps.setInt(4, ______________________);      // ← el getter que corresponde a la columna 4 (unidades)
+    ps.setInt(5, ______________________);      // ← el getter que corresponde a la columna 5 (recompensa_base)
+    ps.setBoolean(6, ______________________);  // ← el getter de la columna 6 (es boolean: su getter empieza con "is")
     int filas = ps.executeUpdate();
     if (filas != 1) {
         throw new PersistenciaException("No se pudo guardar el contrato.");
@@ -1060,13 +1059,12 @@ try (Connection cn = ConexionBD.obtenerConexion();
     throw new PersistenciaException("Error al guardar: " + e.getMessage(), e);
 }</code></pre></div>
 <p>Cada <code>?</code> se reemplaza en el <b>mismo orden</b> de las columnas: 1 = codigo, 2 = descripcion, 3 = tipo, 4 = unidades, 5 = recompensa_base, 6 = completado.</p>
-<h4>Pista 3 · completar(id): igual que guardar, pero con un solo "?"</h4>
+<h4>Pista 3 · Paso 3 · <code>ContratoMySQLDAO.java</code> → método <code>completar(id)</code></h4>
 <div class="code"><div class="chd">src/main/java/cl/duoc/aldea/dao/ContratoMySQLDAO.java · esqueleto<span class="lang">Java</span><button class="mcbtn sm copy" type="button">Copiar</button></div><pre><code data-lang="java">try (Connection cn = ConexionBD.obtenerConexion();
      PreparedStatement ps = cn.prepareStatement(______)) {
-     // ← escribe entre comillas el SQL de UPDATE que está más arriba en la guía:
-     //   "UPDATE contratos SET completado = TRUE WHERE id = ? AND completado = FALSE"
-    ps.setInt(1, ____);                   // ← escribe: id
-    int filas = ps.____________();        // ← escribe: executeUpdate
+     // ← el texto SQL del UPDATE que aparece en el Paso 3 de esta misión (va entre comillas)
+    ps.setInt(1, ____);                   // ← el parámetro que recibe este método
+    int filas = ps.____________();        // ← el mismo método que usaste en guardar() para ejecutar el SQL
     if (filas == 0) {
         throw new PersistenciaException("El contrato no existe o ya estaba completado.");
     }
@@ -1096,21 +1094,21 @@ try (Connection cn = ConexionBD.obtenerConexion();
               <li><div class="ruta">📁 Archivo: <code>AldeaContratos_Base/src/main/java/cl/duoc/aldea/repository/ContratoRepository.java</code> <span class="muted">· en IntelliJ: <b>src → main → java → cl.duoc.aldea.repository → ContratoRepository</b></span></div><b><code>totalEsmeraldasGanadas()</code></b>: copien <code>totalEsmeraldasPorGanar()</code> (que está justo arriba) y cambien la condición para sumar los <b>completados</b>.</li>
             </ol>
             <div class="callout warn"><div class="i">🧙</div><div><b>Polimorfismo:</b> para sumar se usa <code>c.calcularRecompensa()</code>. Java elige solo la regla de cada clase hija, así que <b>no</b> hace falta preguntar el tipo con <code>if</code>.</div></div>
-                        <details class="ref hint"><summary><span class="ic">💡</span><span>Pistas paso a paso · Misión 4<small>Ábrelas si te pierdes. Al lado de cada <code>____</code> hay un comentario <code>// ←</code> que te dice qué escribir ahí.</small></span><span class="arr">▶</span></summary><div class="rb">
-<h4>Pista 1 · registrar()</h4>
-<div class="code"><div class="chd">src/main/java/cl/duoc/aldea/repository/ContratoRepository.java · esqueleto<span class="lang">Java</span><button class="mcbtn sm copy" type="button">Copiar</button></div><pre><code data-lang="java">if (existeCodigo(______________)) {   // ← contrato.getCodigo()
-    throw new IllegalArgumentException("Ya existe un contrato con el código " + ______________ + ".");   // ← contrato.getCodigo()
+                        <details class="ref hint"><summary><span class="ic">💡</span><span>Pistas paso a paso · Misión 4<small>Ábrelas si te pierdes. Cada pista indica el paso, el archivo y el método. Al lado de cada <code>____</code>, el comentario <code>// ←</code> te dice qué tipo de dato va ahí y dónde buscarlo.</small></span><span class="arr">▶</span></summary><div class="rb">
+<h4>Pista 1 · Paso 1 · <code>ContratoRepository.java</code> → método <code>registrar()</code></h4>
+<div class="code"><div class="chd">src/main/java/cl/duoc/aldea/repository/ContratoRepository.java · esqueleto<span class="lang">Java</span><button class="mcbtn sm copy" type="button">Copiar</button></div><pre><code data-lang="java">if (existeCodigo(______________)) {   // ← el código del contrato que llega por parámetro (usa su getter)
+    throw new IllegalArgumentException("Ya existe un contrato con el código " + ______________ + ".");   // ← el mismo código de la línea anterior
 }
-dao.______(contrato);                  // ← escribe: guardar
+dao.______(contrato);                  // ← el método del DAO que inserta un contrato (lo hiciste en la Misión 3)
 cargar();</code></pre></div>
-<h4>Pista 2 · completar(): try y finally sin catch</h4>
-<div class="code"><div class="chd">src/main/java/cl/duoc/aldea/repository/ContratoRepository.java · esqueleto<span class="lang">Java</span><button class="mcbtn sm copy" type="button">Copiar</button></div><pre><code data-lang="java">contrato.______________();      // ← escribe: marcarCompletado
+<h4>Pista 2 · Paso 2 · <code>ContratoRepository.java</code> → método <code>completar()</code> (try + finally, sin catch)</h4>
+<div class="code"><div class="chd">src/main/java/cl/duoc/aldea/repository/ContratoRepository.java · esqueleto<span class="lang">Java</span><button class="mcbtn sm copy" type="button">Copiar</button></div><pre><code data-lang="java">contrato.______________();      // ← el método del modelo que lo marca como terminado (Misión 2)
 try {
-    dao.completar(______________); // ← escribe: contrato.getId()
+    dao.completar(______________); // ← el identificador del contrato (usa su getter)
 } finally {
-    ______();                      // ← escribe: cargar
+    ______();                      // ← el método de ESTA clase que recarga la lista desde MySQL
 }</code></pre></div>
-<h4>Pista 3 · totalEsmeraldasGanadas()</h4>
+<h4>Pista 3 · Paso 3 · <code>ContratoRepository.java</code> → método <code>totalEsmeraldasGanadas()</code> (al final)</h4>
 <p>Copia <code>totalEsmeraldasPorGanar()</code> completo y cambia <b>una sola cosa</b>: la condición del <code>if</code>. Debe sumar los que <b>sí</b> están completados (quita el <code>!</code>).</p>
 <h4>Errores típicos de esta misión</h4><div class="tbl"><table><tr><th>Si ves…</th><th>Haz esto</th></tr><tr><td><code>cannot find symbol: dao</code></td><td>Escríbelo igual que el atributo declarado arriba: dao (en minúscula).</td></tr><tr><td><code>El resumen sigue en 'Esmeraldas ganadas: 0'</code></td><td>Borra el return 0 provisional y devuelve la variable total.</td></tr></table></div></div></details>
             <div class="checks"><div class="ch-h"><span>Objetivos</span><span class="cnt"></span></div>
@@ -1277,40 +1275,40 @@ public class VehiculoController {
     }
 }
 </code></pre></div></div></details>
-                        <details class="ref hint"><summary><span class="ic">💡</span><span>Pistas paso a paso · Misión 5<small>Ábrelas si te pierdes. Al lado de cada <code>____</code> hay un comentario <code>// ←</code> que te dice qué escribir ahí.</small></span><span class="arr">▶</span></summary><div class="rb">
-<h4>Pista 1 · crearContrato()</h4>
-<div class="code"><div class="chd">src/main/java/cl/duoc/aldea/controller/AldeaController.java · esqueleto<span class="lang">Java</span><button class="mcbtn sm copy" type="button">Copiar</button></div><pre><code data-lang="java">if (ContratoRecoleccion.TIPO.equals(__________)) {   // ← escribe: tipoElegido
+                        <details class="ref hint"><summary><span class="ic">💡</span><span>Pistas paso a paso · Misión 5<small>Ábrelas si te pierdes. Cada pista indica el paso, el archivo y el método. Al lado de cada <code>____</code>, el comentario <code>// ←</code> te dice qué tipo de dato va ahí y dónde buscarlo.</small></span><span class="arr">▶</span></summary><div class="rb">
+<h4>Pista 1 · Paso 2 · <code>AldeaController.java</code> → método <code>crearContrato()</code></h4>
+<div class="code"><div class="chd">src/main/java/cl/duoc/aldea/controller/AldeaController.java · esqueleto<span class="lang">Java</span><button class="mcbtn sm copy" type="button">Copiar</button></div><pre><code data-lang="java">if (ContratoRecoleccion.TIPO.equals(__________)) {   // ← el parámetro de este método que trae el tipo elegido en el ComboBox
     return new ContratoRecoleccion(cod, desc, u, b);
 }
-return new ________________(________________);   // ← new ContratoConstruccion(cod, desc, u, b)</code></pre></div>
-<h4>Pista 2 · registrar(): reemplaza la línea PROVISIONAL por esto</h4>
+return new ________________(________________);   // ← la OTRA clase hija, con los mismos 4 valores de la línea de arriba</code></pre></div>
+<h4>Pista 2 · Paso 3 · <code>AldeaController.java</code> → método <code>registrar()</code>, debajo de las validaciones de ejemplo (en lugar de la línea PROVISIONAL)</h4>
 <div class="code"><div class="chd">src/main/java/cl/duoc/aldea/controller/AldeaController.java · esqueleto<span class="lang">Java</span><button class="mcbtn sm copy" type="button">Copiar</button></div><pre><code data-lang="java">try {
     int u = Integer.parseInt(unidades.getText().trim());
-    int b = Integer.parseInt(______________.getText().trim());   // ← escribe: recompensaBase
+    int b = Integer.parseInt(______________.getText().trim());   // ← el campo de texto (@FXML) donde se escribe la recompensa base
     Contrato nuevo = crearContrato(tipo.getValue(), codigo.getText(), descripcion.getText(), u, b);
-    repositorio.__________(nuevo);       // ← escribe: registrar
+    repositorio.__________(nuevo);       // ← el método del Repository que guarda un contrato nuevo (Misión 4)
     limpiar();
     mostrarExito("Contrato " + nuevo.getCodigo() + " registrado. Al completarlo paga "
-            + nuevo.______________() + " esmeraldas.");   // ← escribe: calcularRecompensa
+            + nuevo.______________() + " esmeraldas.");   // ← el método polimórfico que calcula las esmeraldas (Misión 2)
 } catch (NumberFormatException e) {
     mostrarError("______________________________________________");
-    // ← escribe: Unidades y recompensa base deben ser números enteros.
+    // ← el mensaje de la tabla de validaciones para cuando escriben letras en vez de números
 } catch (IllegalArgumentException e) {
     mostrarError(e.getMessage());
 } catch (PersistenciaException e) {
-    __________________________;        // ← mostrarError(e.getMessage())
+    __________________________;        // ← haz lo mismo que en el catch de arriba
 }
 actualizarResumen();</code></pre></div>
-<h4>Pista 3 · completar()</h4>
+<h4>Pista 3 · Paso 4 · <code>AldeaController.java</code> → método <code>completar()</code> (en lugar de la línea PROVISIONAL)</h4>
 <div class="code"><div class="chd">src/main/java/cl/duoc/aldea/controller/AldeaController.java · esqueleto<span class="lang">Java</span><button class="mcbtn sm copy" type="button">Copiar</button></div><pre><code data-lang="java">Contrato sel = tabla.getSelectionModel().getSelectedItem();
 if (sel == null) {
-    mostrarError("______________________________");   // ← Selecciona un contrato de la tabla.
+    mostrarError("______________________________");   // ← el mensaje de la tabla de validaciones para cuando no hay nada seleccionado
     return;
 }
 try {
-    repositorio.________(sel);           // ← escribe: completar
+    repositorio.________(sel);           // ← el método del Repository que completa un contrato (Misión 4)
     mostrarExito("¡Contrato " + sel.getCodigo() + " completado! +" + sel.calcularRecompensa() + " esmeraldas.");
-} catch (________________ e) {        // ← escribe: IllegalStateException
+} catch (________________ e) {        // ← la excepción que lanza marcarCompletado() cuando ya estaba completado
     mostrarError(e.getMessage());
 } catch (PersistenciaException e) {
     mostrarError(e.getMessage());
@@ -1333,7 +1331,7 @@ actualizarResumen();</code></pre></div><h4>Errores típicos de esta misión</h4>
           <div class="m-body">
             <div class="npc"><div class="face" data-face="6"></div><p><b>Vigía Sombra:</b> Antes de cruzar, prueben todo. Si algo falla, vuelvan a la misión de ese archivo.</p></div>
             <div class="callout"><div class="i">🧹</div><div>Para partir de cero, ejecuten en phpMyAdmin: <code>DELETE FROM aldea_eft.contratos;</code></div></div>
-                        <details class="ref hint"><summary><span class="ic">💡</span><span>Pistas paso a paso · Misión 6<small>Ábrelas si te pierdes. Al lado de cada <code>____</code> hay un comentario <code>// ←</code> que te dice qué escribir ahí.</small></span><span class="arr">▶</span></summary><div class="rb">
+                        <details class="ref hint"><summary><span class="ic">💡</span><span>Pistas paso a paso · Misión 6<small>Ábrelas si te pierdes. Cada pista indica el paso, el archivo y el método. Al lado de cada <code>____</code>, el comentario <code>// ←</code> te dice qué tipo de dato va ahí y dónde buscarlo.</small></span><span class="arr">▶</span></summary><div class="rb">
 <h4>Pista · ¿Qué archivo reviso si una prueba falla?</h4>
 <div class="tbl"><table><tr><th>Si falla…</th><th>Revisa</th></tr>
 <tr><td>Las esmeraldas no coinciden (12, 11, 27, 66)</td><td>Misión 2: <code>calcularRecompensa()</code> de la clase hija.</td></tr>
@@ -1401,7 +1399,7 @@ git push -u origin main</code></pre></div></li>
               <li>Cierren IntelliJ y compriman la carpeta del proyecto, <b>con</b> la carpeta oculta <code>.git</code> y <b>sin</b> <code>target/</code>: <code>Apellido1_Apellido2_EFT_DSY1102.zip</code>.</li>
               <li>En AVA, suban el <b>ZIP</b> y peguen la <b>URL de GitHub</b>.</li>
             </ol>
-                        <details class="ref hint"><summary><span class="ic">💡</span><span>Pistas paso a paso · Misión 7<small>Ábrelas si te pierdes. Al lado de cada <code>____</code> hay un comentario <code>// ←</code> que te dice qué escribir ahí.</small></span><span class="arr">▶</span></summary><div class="rb">
+                        <details class="ref hint"><summary><span class="ic">💡</span><span>Pistas paso a paso · Misión 7<small>Ábrelas si te pierdes. Cada pista indica el paso, el archivo y el método. Al lado de cada <code>____</code>, el comentario <code>// ←</code> te dice qué tipo de dato va ahí y dónde buscarlo.</small></span><span class="arr">▶</span></summary><div class="rb">
 <h4>Pista 1 · Commit y Push sin terminal (IntelliJ)</h4>
 <ol><li><b>Commit:</b> <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>K</kbd> → marca los archivos → escribe el mensaje → <b>Commit</b>.</li>
 <li><b>Push:</b> <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> → <b>Push</b>.</li></ol>
